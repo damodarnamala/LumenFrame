@@ -1,0 +1,55 @@
+name: Build LumenFrame .ipk
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install webOS CLI (ares-package)
+        run: npm install -g @webos-tools/cli
+
+      - name: Verify service has zero npm dependencies
+        run: |
+          node -e "const p=require('./service/package.json'); if (p.dependencies && Object.keys(p.dependencies).length) { console.error('service/ must have no dependencies'); process.exit(1); }"
+          node --check service/service.js
+          node --check service/mobile-ui.js
+
+      - name: Install app dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: app
+        run: npm run build
+
+      - name: Package .ipk
+        run: |
+          mkdir -p release
+          ares-package app/dist service --no-minify -o release/
+          ls -la release/
+
+      - name: Upload .ipk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: com.lumenframe.slideshow-ipk
+          path: release/*.ipk
+          if-no-files-found: error
+          retention-days: 30

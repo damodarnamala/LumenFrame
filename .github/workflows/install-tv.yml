@@ -1,0 +1,47 @@
+# Installs the packaged app on a LG TV. Runs only on a self-hosted runner
+# on the same network as the TV (the TV is not reachable from GitHub's cloud).
+name: Install on LG TV
+
+on:
+  workflow_dispatch:
+    inputs:
+      tv_name:
+        description: 'ares device name (from ares-setup-device)'
+        required: true
+        default: 'lgtv'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: [self-hosted, lg-tv-lan]
+    timeout-minutes: 15
+    environment: lg-tv
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install webOS CLI
+        run: npm install -g @webos-tools/cli
+
+      - name: Build frontend and package
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+          cd ..
+          mkdir -p release
+          ares-package app/dist service --no-minify -o release/
+
+      - name: Remove previous install
+        run: ares-install -d "${{ inputs.tv_name }}" -r com.lumenframe.slideshow || true
+
+      - name: Install .ipk
+        run: ares-install -d "${{ inputs.tv_name }}" release/*.ipk
+
+      - name: Launch
+        run: ares-launch -d "${{ inputs.tv_name }}" com.lumenframe.slideshow
