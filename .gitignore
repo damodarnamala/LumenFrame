@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output and packages
+app/dist/
+release/
+*.ipk
+*.tgz
+
+# Local dev data — never commit photos or the access key
+.devdata/
+service/data/media/
+service/data/config.json
+service/data/library.json
+
+# Logs and env
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local Claude Code overrides (shared settings.json stays committed)
+.claude/settings.local.json
