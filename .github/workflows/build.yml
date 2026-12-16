@@ -40,6 +40,9 @@ jobs:
         working-directory: app
         run: npm run build
 
+      - name: Copy icons into dist
+        run: cp app/public/icon.png app/public/largeIcon.png app/dist/
+
       - name: Package .ipk
         run: |
           mkdir -p release

@@ -33,6 +33,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          cp public/icon.png public/largeIcon.png dist/
           cd ..
           mkdir -p release
           ares-package app/dist service --no-minify -o release/
