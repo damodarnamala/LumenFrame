@@ -1,0 +1,81 @@
+/*
+ * LumenFrame design tokens — Apple TV–inspired, 10-foot, 1920×1080.
+ * Single source of truth. Components use var(--*) only; never raw hex.
+ */
+:root {
+  /* Color: canvas and surfaces */
+  --color-canvas: #000000;
+  --color-canvas-raised: #0A0A0C;
+  --color-surface: rgba(28, 28, 32, 0.72);
+  --color-surface-strong: rgba(44, 44, 50, 0.86);
+  --color-surface-hover: rgba(255, 255, 255, 0.14);
+  --color-hairline: rgba(255, 255, 255, 0.10);
+
+  /* Color: text */
+  --color-text-primary: #F5F5F7;
+  --color-text-secondary: rgba(245, 245, 247, 0.62);
+  --color-text-tertiary: rgba(245, 245, 247, 0.42);
+  --color-text-on-accent: #000000;
+
+  /* Color: accent and status */
+  --color-accent: #F5F5F7;
+  --color-danger: #FF453A;
+  --color-success: #30D158;
+  --color-warm-night: rgba(255, 160, 80, 0.12);
+
+  /* Typography (SF on Apple devices, Inter/Helvetica elsewhere) */
+  --font-family: -apple-system, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-size-display: 96px;
+  --font-size-title-l: 64px;
+  --font-size-title: 44px;
+  --font-size-headline: 34px;
+  --font-size-body: 30px;
+  --font-size-caption: 26px;
+  --font-size-label: 24px;       /* minimum readable size at 10 ft */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.1;
+  --line-height-body: 1.35;
+
+  /* Spacing: 8pt grid, overscan-safe margins */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --safe-x: 96px;
+  --safe-y: 64px;
+
+  /* Shape */
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-rest: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-focus: 0 28px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  --blur-glass: blur(40px) saturate(180%);
+
+  /* Motion: Apple-like spring-ish curves, 60fps friendly */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-focus: 320ms;
+  --duration-screen: 520ms;
+
+  /* Focus: lift + scale, never a thick outline */
+  --focus-scale: 1.06;
+  --focus-lift: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-focus: 0ms;
+    --duration-screen: 0ms;
+  }
+}

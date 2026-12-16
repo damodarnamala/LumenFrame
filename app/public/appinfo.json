@@ -1,0 +1,21 @@
+{
+  "id": "com.lumenframe.slideshow",
+  "version": "1.0.0",
+  "vendor": "LumenFrame",
+  "type": "web",
+  "main": "index.html",
+  "title": "LumenFrame",
+  "icon": "icon.png",
+  "largeIcon": "icon.png",
+  "bgColor": "#0B0D12",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": false,
+  "requiredPermissions": [
+    "time.query",
+    "activity.operation",
+    "connectionmanager",
+    "tvpower"
+  ],
+  "uiRevision": 2,
+  "transparent": false
+}

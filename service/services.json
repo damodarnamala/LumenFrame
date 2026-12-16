@@ -1,0 +1,8 @@
+{
+  "id": "com.lumenframe.slideshow.service",
+  "description": "LumenFrame background service: Wi-Fi sync portal, USB importer, storage sweeper",
+  "engine": "nodejs",
+  "main": "service.js",
+  "executable": "",
+  "version": "1.0.0"
+}

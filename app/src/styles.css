@@ -1,0 +1,193 @@
+@import './design/tokens.css';
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root {
+  margin: 0; height: 100%; width: 100%;
+  background: var(--color-canvas); color: var(--color-text-primary);
+  font-family: var(--font-family); overflow: hidden;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+button, select, input { font: inherit; color: inherit; }
+img { -webkit-user-drag: none; user-select: none; }
+
+/* ---------- Focus (Apple TV: lift, scale, soft shadow) ---------- */
+[data-focusable] {
+  transition: transform var(--duration-focus) var(--ease-emphasis),
+              box-shadow var(--duration-focus) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard);
+}
+[data-focusable]:focus,
+[data-focusable]:focus-visible {
+  outline: none;
+  transform: translateY(var(--focus-lift)) scale(var(--focus-scale));
+  box-shadow: var(--shadow-focus);
+  background-color: var(--color-surface-hover);
+  z-index: 2;
+}
+
+/* ---------- Primitives ---------- */
+.glass {
+  background: var(--color-surface);
+  backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-l);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: 64px; padding: 0 var(--space-4);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface-hover); color: var(--color-text-primary);
+  font-size: var(--font-size-body); font-weight: var(--font-weight-medium);
+  cursor: pointer; white-space: nowrap;
+}
+.btn--primary { background: var(--color-accent); color: var(--color-text-on-accent); font-weight: var(--font-weight-semibold); }
+.btn--danger { background: var(--color-danger); color: #fff; }
+.btn[disabled] { opacity: 0.35; }
+.pill {
+  display: inline-flex; align-items: center; padding: 10px 22px;
+  border-radius: var(--radius-pill); background: rgba(255,255,255,0.12);
+  font-size: var(--font-size-caption); color: var(--color-text-secondary);
+  backdrop-filter: blur(24px);
+}
+.label { font-size: var(--font-size-label); color: var(--color-text-secondary); }
+.msg { font-size: var(--font-size-caption); color: var(--color-text-secondary); }
+
+/* ---------- Top tab bar (Apple TV top navigation) ---------- */
+.tabbar {
+  position: absolute; top: var(--safe-y); left: 50%; transform: translateX(-50%);
+  z-index: 20; display: flex; gap: var(--space-2); padding: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface); backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--color-hairline);
+}
+.tabbar button {
+  min-height: 60px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-text-secondary);
+  font-size: var(--font-size-body); font-weight: var(--font-weight-medium); cursor: pointer;
+}
+.tabbar button[aria-selected="true"] { background: var(--color-accent); color: var(--color-text-on-accent); }
+.tabbar button:focus { outline: none; box-shadow: var(--shadow-focus); transform: scale(var(--focus-scale)); }
+
+/* ---------- Stage & ambience ---------- */
+.app-root, .stage { position: relative; width: 100vw; height: 100vh; }
+.stage > div:first-child { position: absolute; inset: 0; }
+.night-dim {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: var(--color-warm-night); mix-blend-mode: multiply;
+}
+
+/* ---------- Slideshow HUD (Apple TV now-playing style) ---------- */
+.hud-bottom-left {
+  position: absolute; left: var(--safe-x); bottom: var(--safe-y); z-index: 5;
+  display: flex; flex-direction: column; gap: var(--space-1);
+}
+.hud-title {
+  font-size: var(--font-size-headline); font-weight: var(--font-weight-semibold);
+  text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+}
+.hud-bottom-right {
+  position: absolute; right: var(--safe-x); bottom: var(--safe-y); z-index: 5;
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1);
+}
+.hud-clock {
+  font-size: var(--font-size-title-l); font-weight: var(--font-weight-light);
+  letter-spacing: -0.5px; font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+}
+.pause-badge {
+  position: absolute; top: var(--safe-y); left: var(--safe-x); z-index: 6;
+}
+
+/* ---------- Control dock (Apple TV transport bar) ---------- */
+.dock {
+  position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 14px var(--space-3); border-radius: var(--radius-pill);
+  background: var(--color-surface-strong);
+  backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--color-hairline); box-shadow: var(--shadow-rest);
+  animation: dock-in var(--duration-screen) var(--ease-emphasis);
+}
+@keyframes dock-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.dock .btn { min-height: 60px; padding: 0 var(--space-3); font-size: var(--font-size-caption); background: rgba(255,255,255,0.08); }
+.dock .btn[aria-pressed="true"] { background: rgba(255,255,255,0.22); }
+.dock .btn--primary { background: var(--color-accent); color: var(--color-text-on-accent); }
+.dock-select { display: flex; align-items: center; gap: var(--space-1); font-size: var(--font-size-caption); color: var(--color-text-secondary); }
+.dock-select select {
+  min-height: 60px; padding: 0 var(--space-2); border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.08); border: 1px solid var(--color-hairline);
+  font-size: var(--font-size-caption); color-scheme: dark;
+}
+
+/* ---------- Welcome / empty state (Apple TV hero) ---------- */
+.empty-state {
+  position: absolute; inset: 0; margin: auto; width: 1040px; height: 520px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: var(--space-3); padding: var(--space-6);
+  background: linear-gradient(120deg, rgba(40,40,48,0.85), rgba(12,12,16,0.7));
+}
+.empty-state h1 { margin: 0; font-size: var(--font-size-display); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); letter-spacing: -1.5px; }
+.empty-state p { margin: 0; max-width: 760px; font-size: var(--font-size-body); line-height: var(--line-height-body); color: var(--color-text-secondary); }
+
+/* ---------- Manage Photos (Apple TV "Library" shelf layout) ---------- */
+.manage {
+  position: absolute; inset: 0; padding: 150px var(--safe-x) var(--safe-y);
+  display: grid; grid-template-columns: 540px 1fr; gap: var(--space-5);
+}
+.manage-left { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.manage-left h2 { margin: 0; font-size: var(--font-size-headline); font-weight: var(--font-weight-semibold); }
+.slot-pill { align-self: flex-start; font-size: var(--font-size-body); color: var(--color-text-primary); background: rgba(255,255,255,0.14); }
+.qr {
+  width: 260px; height: 260px; padding: 14px; border-radius: var(--radius-m); background: #fff;
+  align-self: center;
+}
+.qr.placeholder { display: flex; align-items: center; justify-content: center; color: #000; font-size: var(--font-size-title); }
+.url { font-size: var(--font-size-caption); color: var(--color-text-primary); font-variant-numeric: tabular-nums; text-align: center; }
+.hint, .actions-help { margin: 0; font-size: var(--font-size-label); color: var(--color-text-secondary); line-height: var(--line-height-body); }
+.gphoto { display: flex; flex-direction: column; gap: var(--space-1); }
+.gphoto label { font-size: var(--font-size-label); color: var(--color-text-secondary); }
+.gphoto input {
+  min-height: 64px; padding: 0 var(--space-2); border-radius: var(--radius-s);
+  background: rgba(255,255,255,0.08); border: 1px solid var(--color-hairline);
+  font-size: var(--font-size-caption); color-scheme: dark;
+}
+.gphoto input:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.manage-grid {
+  display: grid; gap: var(--space-3); align-content: start; overflow: hidden;
+  padding: var(--space-3);
+}
+.thumb {
+  position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-m); overflow: visible;
+  background: var(--color-canvas-raised); cursor: default;
+  box-shadow: var(--shadow-rest);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.thumb:focus, .thumb.is-focus {
+  outline: none; transform: translateY(var(--focus-lift)) scale(var(--focus-scale));
+  box-shadow: var(--shadow-focus); z-index: 2;
+}
+.thumb.is-swap { box-shadow: 0 0 0 3px var(--color-accent), var(--shadow-focus); }
+.thumb .badge {
+  position: absolute; top: 12px; right: 14px; font-size: var(--font-size-caption);
+  color: var(--color-danger); text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+.thumb-actions {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 12px;
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  font-size: var(--font-size-label); color: var(--color-text-secondary); text-align: center;
+}
+.empty { grid-column: 1 / -1; font-size: var(--font-size-body); color: var(--color-text-secondary); padding: var(--space-5); }
+
+/* ---------- Modal (Apple TV confirmation sheet) ---------- */
+.modal {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(12px);
+}
+.modal-card { width: 800px; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-surface-strong); }
+.modal-card h3 { margin: 0; font-size: var(--font-size-title); font-weight: var(--font-weight-semibold); }
+.modal-card p { margin: 0; font-size: var(--font-size-body); line-height: var(--line-height-body); color: var(--color-text-secondary); }
+.modal-card .row { display: flex; gap: var(--space-2); justify-content: flex-end; }

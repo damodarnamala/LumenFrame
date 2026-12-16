@@ -1,0 +1,14 @@
+{
+  "name": "com.lumenframe.slideshow.service",
+  "version": "1.0.0",
+  "description": "LumenFrame webOS background service. Zero external dependencies.",
+  "main": "service.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=4"
+  },
+  "scripts": {
+    "start": "node service.js"
+  }
+}
